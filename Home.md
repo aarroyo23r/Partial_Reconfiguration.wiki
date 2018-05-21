@@ -13,7 +13,7 @@ Para facilitar su comprención el tutorial se dividirá en 5 partes:
 
 1-Crear los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS (tener en cuenta que todos los IP deben de tener las mismas entradas y salidas), en el caso de este tutorial se creara un IP de un sumador simple de dos arreglos de entrada y un restador.
 
-2-Construir el proyecto con Vivado, Generar un checkpoint de la lógica estática del mismo (lógica que no se reconfigurará) y realizar una partición reconfigurable para la lógica dinámica (Floorplaning)
+2-Construir el proyecto con Vivado, Generar un checkpoint de la lógica estática del mismo (lógica que no se reconfigurará) y realizar una partición reconfigurable para la lógica dinámica (Floorplanning)
 
 3-Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total.
 
@@ -84,10 +84,11 @@ update_design -cells system_i/HLS_accel_0 -black_box
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/BlackBoxVerification.png)
 
-8. Crear una partición reconfigurable para nuestro módulo 
+8. Crear una partición reconfigurable para nuestro módulo (Floorplanning) y guardarla con el nombre pblock_HLS_accel_0
 
+![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/Floorplanning.png)
 
-
+![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/Floorplanning2.jpg)
 
 
 ### Tercera Parte: Petalinux.
