@@ -68,7 +68,7 @@ source vivado.tcl
 
 7. Abrir el archivo system_HLS_accel_0_0.v, agregar la propiedad (* BLACK_BOX *) en la linea 57, la cual define al módulo HLS como una caja negra  y luego sintetizar el proyecto y abrir el diseño elaborado. Este archivo se encuentra en modo solo de lectura, por lo que para modificarlo se deberá de abrir con un editor de texto externo, su ruta se muestra en el recuadro rojo de la siguiente imagen
 
-![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/raw/master/BBproperty.png)
+![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/BBproperty.png)
 
 
 ## Notas
