@@ -124,11 +124,16 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
     </tr>
     <tr>
         <td>Checkpoint de la lógica estática</td>
-        <td>El usuario eligió donde guardar este archivo en el punto 12</td>
+        <td>Se eligió donde guardar este archivo en el punto 12</td>
     </tr>
     <tr>
         <td>Checkpoint de la lógica estática</td>
-        <td>El usuario eligió donde guardar este archivo en el punto 12</td>
+        <td>proyecto/proyecto.srcs/sources_1/bd/system/ip/system_HLS_accel_0_0/synth/system_HLS_accel_0_0.v</td>
+    </tr>
+    <tr>
+        <td>Constraints de la Partición reconfigurable</td>
+        <td>
+	constrs/system_i_pblock.xdc</td>
     </tr>
 </table>
 
