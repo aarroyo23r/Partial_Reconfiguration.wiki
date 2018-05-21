@@ -102,7 +102,7 @@ set_property RESET_AFTER_RECONFIG true [get_pblocks pblock_HLS_accel_0]
 
 ```tcl
 set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
-``
+```
 
 11.Guardar los constraints generados bajo el nombre system_i_pblock.xdc. Este archivo se debe de ver de la siguiente manera
 
