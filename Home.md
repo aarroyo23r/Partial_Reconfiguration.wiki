@@ -90,6 +90,25 @@ update_design -cells system_i/HLS_accel_0 -black_box
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/Floorplanning2.jpg)
 
+9. Ejecutar el siguiente comando en la consola Tcl
+
+```tcl
+set_property RESET_AFTER_RECONFIG true [get_pblocks pblock_HLS_accel_0]
+```
+
+ Esto asegurará que todos los recursos en la Partición Reconfigurable se reinicien automáticamente cada vez que se carga un nuevo módulo en esta región.
+
+10. Ejecutar el siguiente comando en la consola Tcl
+
+```tcl
+set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
+``
+
+11.Guardar los constraints generados bajo el nombre system_i_pblock.xdc. Este archivo se debe de ver de la siguiente manera
+
+![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/constraints.png)
+
+
 
 ### Tercera Parte: Petalinux.
 1. Cree un nuevo proyecto en Petalinux. 
