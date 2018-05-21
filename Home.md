@@ -82,7 +82,7 @@ módulo HLS_accel_0 con su símbolo en negro (lo que significa que se esta proce
 update_design -cells system_i/HLS_accel_0 -black_box
 ```
 
-![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/tree/master/BlackBoxVerification.png)
+![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/BlackBoxVerification.png)
 
 8. Crear una partición reconfigurable para nuestro módulo 
 
