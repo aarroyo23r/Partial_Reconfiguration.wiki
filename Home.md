@@ -39,7 +39,7 @@ vivado_hls run_hls_script.tcl
 Este script creara unas carpetas con los IP del sumador y restador, las cuales en el siguiente paso se deben de incluir como repositorio en el proyecto de Vivado para que pueda reconocer nuestro nuevo IP 
 
 
-### Segunda Parte:  (Vivado).
+### Segunda Parte:  Lógica estática y partición reconfigurable (Vivado).
 Para crear nuestro proyecto inicial de Vivado:
 
 1. Elabore un proyecto nuevo y agregue la Zedboard como placa objetivo.
@@ -127,7 +127,7 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
         <td>Se eligió donde guardar este archivo en el punto 12</td>
     </tr>
     <tr>
-        <td>Checkpoint de la lógica estática</td>
+        <td>Archivo .V generado por el HDL wrapper  para el módulo HLS_accel_0_0</td>
         <td>proyecto/proyecto.srcs/sources_1/bd/system/ip/system_HLS_accel_0_0/synth/system_HLS_accel_0_0.v</td>
     </tr>
     <tr>
