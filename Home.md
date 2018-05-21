@@ -108,6 +108,10 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/constraints.png)
 
+12. Crear un checkpoint del proyecto con el nombre system_wrapper.dcp (Lo que ocupamos es un checkpoint de la síntesis de la lógica estática que se realizó en los pasos anteriores)
+
+![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/checkpoint.png)
+
 
 
 ### Tercera Parte: Petalinux.
