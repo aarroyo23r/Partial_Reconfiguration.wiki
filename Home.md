@@ -36,7 +36,7 @@ Multi-FPGANeural/tutorial_codes/partial_reconfiguration/hls/
 vivado_hls run_hls_script.tcl
 ```
 
-este scrip creara unas carpetas con los IP del sumador y restador, las cuales en el siguiente paso se deben de incluir como repositorio en el proyecto de Vivado para que pueda reconocer nuestro nuevo IP 
+Este script creara unas carpetas con los IP del sumador y restador, las cuales en el siguiente paso se deben de incluir como repositorio en el proyecto de Vivado para que pueda reconocer nuestro nuevo IP 
 
 
 ### Segunda Parte:  (Vivado).
@@ -65,6 +65,25 @@ source vivado.tcl
 
 
 6. Genere los productos de salida (Generate Output Products) y cree el HDL-wrapper para el block design
+
+7. Abrir el archivo system_HLS_accel_0_0.v, agregar la propiedad (* BLACK_BOX *) en la linea 57, la cual define al módulo HLS como una caja negra  y luego sintetizar el proyecto y abrir el diseño elaborado. Este archivo se encuentra en modo solo de lectura, por lo que para modificarlo se deberá de abrir con un editor de texto externo, su ruta se muestra en el recuadro rojo de la siguiente imagen
+
+## Notas
+
+* Hasta este punto se definió el módulo HLS_accel_0 como una caja negra la cual posteriormente se configurará con la lógica dinámica y el resto del proyecto será lógica estática.
+
+* Al aplicar la propiedad del punto 7 en el diseño de síntesis creado, en la Netlist se debe de presentar el 
+módulo HLS_accel_0 con su símbolo en negro (lo que significa que se esta procesando como una caja negra). Si su símbolo es del mismo color que los demás se debe de ingresar el siguiente comando en el shell para forzar a vivado que tome este módulo como una caja negra 
+
+```tcl
+update_design -cells system_i/HLS_accel_0 -black_box
+```
+
+
+8. Crear una partición reconfigurable para nuestro módulo 
+
+
+
 
 
 ### Tercera Parte: Petalinux.
