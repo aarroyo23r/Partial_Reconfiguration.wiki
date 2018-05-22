@@ -156,6 +156,9 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
 Se explicará el archivo design.tcl por fragmentos, el cuál nos ayudará a completar esta sección
 
 
+
+Este fragmento de código genera las secuencias de comandos tcl de Vivado Partial Reconfiguration y hace que las rutinas correspondientes estén disponibles.
+
 ```tcl
 ###############################################################
 ###   Tcl Variables
@@ -179,6 +182,61 @@ source $tclDir/impl_utils.tcl
 source $tclDir/hd_floorplan_utils.tcl
 ```
 
+
+
+Este fragmento de código configurá la FPGA objetivo, el paquete a utilizar y la calificación de velocidad para la implementación.
+
+
+```tcl
+
+
+###############################################################
+### Define Part, Package, Speedgrade 
+###############################################################
+set device       "xc7z020"
+set package      "clg484"
+set speed        "-1"
+set part         $device$package$speed
+check_part $part
+```
+
+
+
+
+```tcl
+
+###############################################################
+###  Setup Variables
+###############################################################
+#set tclParams [list <param1> <value> <param2> <value> ... <paramN> <value>]
+set tclParams [list hd.visual 1 \
+              ]
+
+####flow control
+set run.rmSynth        1
+set run.prImpl         1
+set run.prVerify       1
+set run.writeBitstream 1
+set run.flatImpl       0
+
+####Report and DCP controls - values: 0-required min; 1-few extra; 2-all
+set verbose      1
+set dcpLevel     1
+
+####Output Directories
+set synthDir  "./Synth"
+set implDir   "./Implement"
+set dcpDir    "./Checkpoint"
+set bitDir    "./Bitstreams"
+
+####Input Directories
+set srcDir     "./srcs"
+set xdcDir     "./constrs"
+set rtlDir     "$srcDir/hdl"
+set ipDir      "$srcDir/ip"
+set prjDir     "$srcDir/prj"
+
+```
 
 ### Cuarta Parte: Driver.
 
