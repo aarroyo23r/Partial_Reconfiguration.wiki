@@ -235,7 +235,118 @@ set xdcDir     "./constrs"
 set rtlDir     "$srcDir/hdl"
 set ipDir      "$srcDir/ip"
 set prjDir     "$srcDir/prj"
+```
 
+
+```tcl
+###############################################################
+### Top Definition
+###############################################################
+set top "system_wrapper"
+set static "static"
+add_module $static
+set_attribute module $static moduleName      $top
+set_attribute module $static top_level       1
+set_attribute module $static synthCheckpoint $srcDir/dcp/system_wrapper.dcp
+
+```
+
+
+```tcl
+####################################################################
+### RP Module Definitions
+####################################################################
+set module1 "HLS_accel"
+
+set module1_variant1 "Sum"
+set variant $module1_variant1
+add_module $variant
+set_attribute module $variant moduleName   $module1
+set_attribute module $variant prj          $prjDir/$variant.prj
+set_attribute module $variant xdc          $ipDir/$variant/constraints/HLS_accel_ooc.xdc
+set_attribute module $variant synth        ${run.rmSynth}
+
+set module1_variant2 "Sub"
+set variant $module1_variant2
+add_module $variant
+set_attribute module $variant moduleName   $module1
+set_attribute module $variant prj          $prjDir/$variant.prj
+set_attribute module $variant xdc          $ipDir/$variant/constraints/HLS_accel_ooc.xdc
+set_attribute module $variant synth        ${run.rmSynth}
+
+
+set module1_inst1 "system_i/HLS_accel_0"
+
+```
+
+
+
+
+```tcl
+
+########################################################################
+### Configuration (Implementation) Definition - Replicate for each Config
+########################################################################
+set config "Config_${module1_variant1}" 
+
+add_implementation $config
+set_attribute impl $config top             $top
+set_attribute impl $config pr.impl         1
+set_attribute impl $config implXDC         [list $xdcDir/system_pin.xdc \
+                                                 $xdcDir/system_pblock.xdc \
+                                           ]
+set_attribute impl $config impl            ${run.prImpl} 
+set_attribute impl $config partitions      [list [list $static           $top           implement] \
+                                                 [list $module1_variant1 $module1_inst1 implement] \
+                                           ]
+set_attribute impl $config verify          ${run.prVerify} 
+set_attribute impl $config bitstream       ${run.writeBitstream} 
+set_attribute impl $config cfgmem.pcap     1
+
+########################################################################
+### Configuration (Implementation) Definition - Replicate for each Config
+########################################################################
+set config "Config_${module1_variant2}" 
+
+add_implementation $config
+set_attribute impl $config top             $top
+set_attribute impl $config pr.impl         1
+set_attribute impl $config implXDC         [list $xdcDir/system_pin.xdc \
+                                                 $xdcDir/system_pblock.xdc \
+                                           ]
+set_attribute impl $config impl            ${run.prImpl} 
+set_attribute impl $config partitions      [list [list $static           $top           import]    \
+                                                 [list $module1_variant2 $module1_inst1 implement] \
+                                           ]
+set_attribute impl $config verify          ${run.prVerify} 
+set_attribute impl $config bitstream       ${run.writeBitstream}
+set_attribute impl $config cfgmem.pcap     1
+
+
+####################################################################
+### Create Flat implementation run 
+####################################################################
+
+add_implementation Flat
+set_attribute impl Flat top          $top
+set_attribute impl Flat implXDC      [list $xdcDir/system_pin.xdc \
+                                           $xdcDir/system_pblock.xdc \
+                                     ]
+set_attribute impl Flat partitions   [list [list $static           $top           implement] \
+                                           [list $module1_variant1 $module1_inst1 implement] \
+                                     ]
+set_attribute impl Flat impl         ${run.flatImpl}
+```
+
+
+```tcl
+
+########################################################################
+### Task / flow portion
+########################################################################
+source $tclDir/run.tcl
+
+exit
 ```
 
 ### Cuarta Parte: Driver.
