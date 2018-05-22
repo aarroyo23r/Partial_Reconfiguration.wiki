@@ -149,7 +149,36 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
     </tr>
 </table>
 
+
+
 ### Tercera Parte: Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total.
+
+Se explicará el archivo design.tcl por fragmentos, el cuál nos ayudará a completar esta sección
+
+
+```tcl
+###############################################################
+###   Tcl Variables
+###############################################################
+####Define location for "Tcl" directory. Defaults to "./Tcl"
+set tclHome "./scripts/tcl"
+if {[file exists $tclHome]} {
+   set tclDir $tclHome
+} elseif {[file exists "./tcl"]} {
+   set tclDir  "./tcl"
+} else {
+   error "ERROR: No valid location found for required Tcl scripts. Set \$tclDir in design.tcl to a valid location."
+}
+puts "Setting TCL dir to $tclDir"
+
+####Source required Tcl Procs
+source $tclDir/design_utils.tcl
+source $tclDir/log_utils.tcl
+source $tclDir/synth_utils.tcl
+source $tclDir/impl_utils.tcl
+source $tclDir/hd_floorplan_utils.tcl
+```
+
 
 ### Cuarta Parte: Driver.
 
