@@ -11,22 +11,23 @@ El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguraci
 ### Resumen.
 Para facilitar su comprensión el tutorial se dividirá en 5 partes:
 
-1. **Creación de los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS.**
+1. **Creación de los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS**
 
 En el caso de este tutorial se creara un IP de un sumador simple de dos arreglos de entrada y un restador (tener en cuenta que todos los IP deben de tener las mismas entradas y salidas). 
 
 2. **Lógica estática y partición reconfigurable.**
- En esta sección se creará el proyecto de Vivado en el que se integrarán los IP generados en el punto anterior y se creara un Block Design junto con otros IP necesarios, se generará un checkpoint de la lógica estática del proyecto  y se realizará una partición reconfigurable para la lógica dinámica (Floorplanning)
+ 
+En esta sección se creará el proyecto de Vivado en el que se integrarán los IP generados en el punto anterior y se creara un Block Design junto con otros IP necesarios, se generará un checkpoint de la lógica estática del proyecto  y se realizará una partición reconfigurable para la lógica dinámica (Floorplanning)
 
-3. Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total.
+3. **Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total**
 
-4. Driver
+4. **Driver**
 
-5. Petalinux
+5. **Petalinux**
 
 
 
-### Primera Parte: Creación de los IP que se utilizarán como reconfiguraciones (Vivado HLS).
+### **Primera Parte: Creación de los IP que se utilizarán como reconfiguraciones (Vivado HLS).**
 
 1.Utilice los archivos que se encuentran sobre la ruta:
 ```bash
@@ -42,7 +43,7 @@ vivado_hls run_hls_script.tcl
 Este script creara unas carpetas con los IP del sumador y restador, las cuales en el siguiente paso se deben de incluir como repositorio en el proyecto de Vivado para que pueda reconocer nuestro nuevo IP 
 
 
-### Segunda Parte:  Lógica estática y partición reconfigurable (Vivado).
+### **Segunda Parte:  Lógica estática y partición reconfigurable (Vivado).**
 Para crear nuestro proyecto inicial de Vivado:
 
 1. Elabore un proyecto nuevo y agregue la Zedboard como placa objetivo.
