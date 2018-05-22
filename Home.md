@@ -96,7 +96,7 @@ update_design -cells system_i/HLS_accel_0 -black_box
 
 
 
-8. Cree una partición reconfigurable para nuestro módulo (Floorplanning) y guardarla con el nombre pblock_HLS_accel_0
+8. Cree una partición reconfigurable para nuestro módulo (Floorplanning) y guardela con el nombre pblock_HLS_accel_0
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/Floorplanning.png)
 
