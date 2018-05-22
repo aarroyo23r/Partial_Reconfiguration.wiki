@@ -11,10 +11,11 @@ El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguraci
 ### Resumen.
 Para facilitar su comprensión el tutorial se dividirá en 5 partes:
 
-1. **Creación de los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS**.
+1. **Creación de los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS.**
+
 En el caso de este tutorial se creara un IP de un sumador simple de dos arreglos de entrada y un restador (tener en cuenta que todos los IP deben de tener las mismas entradas y salidas). 
 
-2. **Lógica estática y partición reconfigurable**
+2. **Lógica estática y partición reconfigurable.**
  En esta sección se creará el proyecto de Vivado en el que se integrarán los IP generados en el punto anterior y se creara un Block Design junto con otros IP necesarios, se generará un checkpoint de la lógica estática del proyecto  y se realizará una partición reconfigurable para la lógica dinámica (Floorplanning)
 
 3. Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total.
