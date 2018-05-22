@@ -11,15 +11,15 @@ El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguraci
 ### Resumen.
 Para facilitar su comprención el tutorial se dividirá en 5 partes:
 
-1-Crear los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS (tener en cuenta que todos los IP deben de tener las mismas entradas y salidas), en el caso de este tutorial se creara un IP de un sumador simple de dos arreglos de entrada y un restador.
+1. Crear los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS (tener en cuenta que todos los IP deben de tener las mismas entradas y salidas), en el caso de este tutorial se creara un IP de un sumador simple de dos arreglos de entrada y un restador.
 
-2-Construir el proyecto con Vivado, Generar un checkpoint de la lógica estática del mismo (lógica que no se reconfigurará) y realizar una partición reconfigurable para la lógica dinámica (Floorplanning)
+2. Construir el proyecto con Vivado, Generar un checkpoint de la lógica estática del mismo (lógica que no se reconfigurará) y realizar una partición reconfigurable para la lógica dinámica (Floorplanning)
 
-3-Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total.
+3. Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total.
 
-4-Driver
+4. Driver
 
-5-Petalinux
+5. Petalinux
 
 
 
@@ -138,7 +138,15 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
 </table>
 
 ### Tercera Parte: Petalinux.
+
+### Cuarta Parte: Driver.
+
+### Quinta Parte: Petalinux.
 1. Cree un nuevo proyecto en Petalinux. 
+```tcl
+petalinux-create -t project -n partial_reconfiguration --template zynq
+```
+
 
 2. Agregue el Hardware creado en la sección anterior usando el comando:
 ``` bash
