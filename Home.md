@@ -21,13 +21,18 @@ En esta sección se creará el proyecto de Vivado en el que se integrarán los I
 
 3. **Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total**
 
+En esta sección se creara un archivo tcl que definirá e implementará  las reconfiguraciones totales y parciales, enlazará la lógica dinámica y estática  y creará los bitstreams necesarios
+
 4. **Driver**
+
+Se explicará como identificar los bitstreams parciales alojados en la tarjeta SD y guardarlos en memoria para agilizar el acceso a ellos, así como el uso del driver **xdevcfg** para cargarlos en la lógica programable a través de interfase PCAP
 
 5. **Petalinux**
 
+Se explicará como adaptar el diseño a un proyecto de petalinux
 
 
-### **Primera Parte: Creación de los IP que se utilizarán como reconfiguraciones (Vivado HLS).**
+### Primera Parte: **Creación de los IP que se utilizarán como reconfiguraciones (Vivado HLS).**
 
 1.Utilice los archivos que se encuentran sobre la ruta:
 ```bash
