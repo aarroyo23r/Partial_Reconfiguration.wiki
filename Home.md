@@ -3,15 +3,16 @@ El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguraci
 
 
 ### Consideraciones.
-* Este tutorial requiere la licencia para Reconfiguración Parcial de Vivado
-* El módulo HLS reconfigurable siempre posee las mismas entradas y salidas para acoplarse con el resto del proyecto, por lo que las reconfiguraciones que se vayan a aplicar tienen que adaptarse a estas.
-* Al realizar la reconfiguración el módulo HLS se debe de poner en alta impedancia o realizar un controlador que evite el procesamiento de datos erróneos mientras se termina la reconfiguración.
+* Este tutorial requiere la licencia para Reconfiguración Parcial de Vivado.
+* Las reconfiguraciones que se vayan a aplicar deben de tener las mismas entradas y salidas, ya que el módulo HLS que se define como reconfigurable posee entradas y salidas fijas para acoplarse con el resto del proyecto.
+* Al realizar la reconfiguración el módulo HLS se debe de poner en alta impedancia o realizar un controlador que detenga el sistema mientras esta termina para evitar el procesamiento de datos erróneos.
 * Se debe crear un bitstream para realizar una configuración total de la FPGA (Boot) y otros parciales para las reconfiguraciones del módulo HLS 
 
 ### Resumen.
-Para facilitar su comprención el tutorial se dividirá en 5 partes:
+Para facilitar su comprensión el tutorial se dividirá en 5 partes:
 
-1. Crear los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS (tener en cuenta que todos los IP deben de tener las mismas entradas y salidas), en el caso de este tutorial se creara un IP de un sumador simple de dos arreglos de entrada y un restador.
+1. Creación de los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS 
+* (tener en cuenta que todos los IP deben de tener las mismas entradas y salidas), en el caso de este tutorial se creara un IP de un sumador simple de dos arreglos de entrada y un restador.
 
 2. Construir el proyecto con Vivado, Generar un checkpoint de la lógica estática del mismo (lógica que no se reconfigurará) y realizar una partición reconfigurable para la lógica dinámica (Floorplanning)
 
