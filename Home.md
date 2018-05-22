@@ -202,7 +202,7 @@ check_part $part
 
 
 
-
+Este fragmento de código configura algunas variables básicas para controlar el flujo de la reconfiguración parcial y dónde se ubican los directorios de entrada y salida.
 ```tcl
 
 ###############################################################
@@ -237,6 +237,8 @@ set ipDir      "$srcDir/ip"
 set prjDir     "$srcDir/prj"
 ```
 
+
+Este fragmento de código define la lógica estática del diseño. La síntesis no se ejecutará en este módulo ya que ya tenemos un checkpoint del diseño de esta lógica.
 
 ```tcl
 ###############################################################
