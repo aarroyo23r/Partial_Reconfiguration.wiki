@@ -15,7 +15,7 @@ Para facilitar su comprensión el tutorial se dividirá en 5 partes:
 
 En el caso de este tutorial se creara un IP de un sumador simple de dos arreglos de entrada y un restador (tener en cuenta que todos los IP deben de tener las mismas entradas y salidas). 
 
-2. **Lógica estática y partición reconfigurable.**
+2. **Lógica estática y partición reconfigurable con Vivado.**
  
 En esta sección se creará el proyecto de Vivado en el que se integrarán los IP generados en el punto anterior y se creara un Block Design junto con otros IP necesarios, se generará un checkpoint de la lógica estática del proyecto  y se realizará una partición reconfigurable para la lógica dinámica (Floorplanning)
 
@@ -32,7 +32,7 @@ Se explicará como identificar los bitstreams parciales alojados en la tarjeta S
 Se explicará como adaptar el diseño a un proyecto de petalinux
 
 
-### Primera Parte: **Creación de los IP que se utilizarán como reconfiguraciones (Vivado HLS).**
+### Primera Parte: Creación de los IP que se utilizarán como reconfiguraciones (Vivado HLS).
 
 1.Utilice los archivos que se encuentran sobre la ruta:
 ```bash
@@ -45,15 +45,15 @@ Multi-FPGANeural/tutorial_codes/partial_reconfiguration/hls/
 vivado_hls run_hls_script.tcl
 ```
 
-Este script creara unas carpetas con los IP del sumador y restador, las cuales en el siguiente paso se deben de incluir como repositorio en el proyecto de Vivado para que pueda reconocer nuestro nuevo IP 
+Este script creará unas carpetas con los IP del sumador y restador, las cuales en el siguiente paso se deben de incluir como repositorio en el proyecto de Vivado para que pueda reconocer nuestro nuevo IP 
 
 
 ### **Segunda Parte:  Lógica estática y partición reconfigurable (Vivado).**
 Para crear nuestro proyecto inicial de Vivado:
 
 1. Elabore un proyecto nuevo y agregue la Zedboard como placa objetivo.
-2. Ingrese el IP-HLS del sumador (creado en el paso anterior) al repositorio de IPs de Vivado.
-3. Para facilitar la creación del block design, copie el script en el directorio de su proyecto de Vivado, el cual se encuentra en la ruta: 
+2. Ingrese el IP del sumador (creado en el paso anterior) al repositorio de IPs de Vivado.
+3. Para facilitar la creación del block design, copie en el directorio de su proyecto de Vivado, el script que se encuentra en la ruta: 
 ```bash
 Multi-FPGANeural/tutorial_codes/partial_reconfiguration/viv/vivado.tcl 
 ```
@@ -75,14 +75,12 @@ source vivado.tcl
 
 6. Genere los productos de salida (Generate Output Products) y cree el HDL-wrapper para el block design
 
-7. Abrir el archivo system_HLS_accel_0_0.v, agregar la propiedad (* BLACK_BOX *) en la linea 57, la cual define al módulo HLS como una caja negra  y luego sintetizar el proyecto y abrir el diseño elaborado. Este archivo se encuentra en modo solo de lectura, por lo que para modificarlo se deberá de abrir con un editor de texto externo, su ruta se muestra en el recuadro rojo de la siguiente imagen
+7. Abra el archivo system_HLS_accel_0_0.v, agregue la propiedad (* BLACK_BOX *) en la linea 57, la cual define al módulo HLS como una caja negra,  y luego sintetice el proyecto y abra el diseño elaborado. Este archivo se encuentra en modo solo de lectura, por lo que para modificarlo se deberá de abrir con un editor de texto externo, su ruta se muestra en el recuadro rojo de la siguiente imagen
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/BBproperty.png)
 
 
 ## Notas
-
-* Hasta este punto se definió el módulo HLS_accel_0 como una caja negra la cual posteriormente se configurará con la lógica dinámica y el resto del proyecto será lógica estática.
 
 * Al aplicar la propiedad del punto 7 en el diseño de síntesis creado, en la Netlist se debe de presentar el 
 módulo HLS_accel_0 con su símbolo en negro (lo que significa que se esta procesando como una caja negra). Si su símbolo es del mismo color que los demás se debe de ingresar el siguiente comando en el shell para forzar a vivado que tome este módulo como una caja negra 
@@ -93,13 +91,18 @@ update_design -cells system_i/HLS_accel_0 -black_box
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/BlackBoxVerification.png)
 
-8. Crear una partición reconfigurable para nuestro módulo (Floorplanning) y guardarla con el nombre pblock_HLS_accel_0
+
+* Hasta este punto se definió el módulo HLS_accel_0 como una caja negra la cual posteriormente se configurará con la lógica dinámica y el resto del proyecto será lógica estática.
+
+
+
+8. Cree una partición reconfigurable para nuestro módulo (Floorplanning) y guardarla con el nombre pblock_HLS_accel_0
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/Floorplanning.png)
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/Floorplanning2.jpg)
 
-9. Ejecutar el siguiente comando en la consola Tcl
+9. Ejecute el siguiente comando en la consola Tcl
 
 ```tcl
 set_property RESET_AFTER_RECONFIG true [get_pblocks pblock_HLS_accel_0]
@@ -107,17 +110,17 @@ set_property RESET_AFTER_RECONFIG true [get_pblocks pblock_HLS_accel_0]
 
  Esto asegurará que todos los recursos en la Partición Reconfigurable se reinicien automáticamente cada vez que se carga un nuevo módulo en esta región.
 
-10. Ejecutar el siguiente comando en la consola Tcl
+10. Ejecute el siguiente comando en la consola Tcl
 
 ```tcl
 set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
 ```
 
-11.Guardar los constraints generados bajo el nombre system_i_pblock.xdc. Este archivo se debe de ver de la siguiente manera
+11.Guarde los constraints generados bajo el nombre system_i_pblock.xdc. Este archivo se debe de ver de la siguiente manera
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/constraints.png)
 
-12. Crear un checkpoint del proyecto con el nombre system_wrapper.dcp y guardarlo en la carpeta del proyecto (Lo que ocupamos es un checkpoint de la síntesis de la lógica estática que se realizó en los pasos anteriores)
+12. Cree un checkpoint del proyecto con el nombre system_wrapper.dcp y guardarlo en la carpeta del proyecto (Lo que ocupamos es un checkpoint de la síntesis de la lógica estática que se realizó en los pasos anteriores ya que no es necesario sintetizarla en cada reconfiguración)
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/checkpoint.png)
 
@@ -146,11 +149,12 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
     </tr>
 </table>
 
-### Tercera Parte: Petalinux.
+### Tercera Parte: Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total.
 
 ### Cuarta Parte: Driver.
 
 ### Quinta Parte: Petalinux.
+
 1. Cree un nuevo proyecto en Petalinux. 
 ```tcl
 petalinux-create -t project -n partial_reconfiguration --template zynq
