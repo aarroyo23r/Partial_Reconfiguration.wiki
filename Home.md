@@ -211,6 +211,10 @@ vivado -mode batch -source ./scripts/design.tcl -notrace &
 ```
 7. Ejecutar el script modificado 
 
+![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/Part3.png)
+
+
+
 
 
 <details><summary>Mostrar Explicación del archivo design.tcl</summary>
