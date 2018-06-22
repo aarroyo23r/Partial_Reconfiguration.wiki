@@ -594,9 +594,9 @@ do_install() {
 
 8. El resultado debe ser similar al de la imagen inferior:
 
-![Resultado final correcto]( https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/test_sum1.png)
+![Resultado final correcto]( https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/test_sum.png)
 
-![Resultado final correcto]( https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/test_sum2.png)
+![Resultado final correcto]( https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/test_run.png)
 
 
 ### Nota
