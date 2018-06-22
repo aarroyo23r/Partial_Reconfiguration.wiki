@@ -580,21 +580,23 @@ do_install() {
 3. Ejecute el programa ```reconfig-test run``` para correr la configuración inicial (sumador).
 4. Si el programa finaliza y no muestra ningún error, su ejecución fue exitosa y el resultado debe ser similar al de la imagen inferior:
 
-![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/test_run.png)
+![Resultado final correcto](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/test_run.png)
 
 5. Ejecute  ```reconfig-test sub``` para reconfigurar el modulo HLS a un restador y  ```reconfig-test run``` para probarlo .
 
 6. El resultado debe ser similar al de la imagen inferior:
 
-![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/test_sub1.png)
+![Resultado final correcto]( https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/test_sub1.png)
 
-![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/test_sub2.png)
+![Resultado final correcto](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/test_sub2.png)
 
 7. Ejecute  ```reconfig-test sum``` para reconfigurar el modulo HLS de nuevo a un sumador y  ```reconfig-test run``` para probarlo .
 
 8. El resultado debe ser similar al de la imagen inferior:
 
-![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/test_sum.png)
+![Resultado final correcto]( https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/test_sum1.png)
+
+![Resultado final correcto]( https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/test_sum2.png)
 
 
 ### Nota
