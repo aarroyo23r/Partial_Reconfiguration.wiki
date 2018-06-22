@@ -538,10 +538,10 @@ console=ttyPS0,115200 earlyprintk uio_pdrv_genirq.of_id=generic-uio
 
 ```
 #
-# This file is the sum-test recipe.
+# This file is the reconfig-test recipe.
 #
 
-SUMMARY = "Simple sum-test application"
+SUMMARY = "Simple reconfig-test application"
 SECTION = "PETALINUX/apps"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
