@@ -526,15 +526,15 @@ project-spec/meta-user/recipes-dt/device-tree/files/system-top.dts
 console=ttyPS0,115200 earlyprintk uio_pdrv_genirq.of_id=generic-uio
 ```
 8. Cree el módulo driver con el comando  ```petalinux-create -t modules -n reconfig --enable```
-9. Remplace el archivo reconfig.c que se encuentra en el directorio ```project-spec/meta-user/recipes-modules/sum/sum/reconfig.c``` con el código que se encuentra en el directorio del repositorio ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig.c```.
+9. Remplace el archivo reconfig.c que se encuentra en el directorio ```project-spec/meta-user/recipes-modules/reconfig/reconfig/reconfig.c``` con el código que se encuentra en el directorio del repositorio ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig.c```.
 
 10. Cree el programa de aplicación con el comando ```petalinux-create -t apps -n reconfig-test --enable```
 
-11. Remplace el archivo reconfig-test.c que se encuentra en el directorio ```project-spec/meta-user/recipes-apps/sum-test/sum-test/reconfig-test.c``` con el que se encuentra en el directorio del repositorio ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig-test.c```.
+11. Remplace el archivo reconfig-test.c que se encuentra en el directorio ```project-spec/meta-user/recipes-apps/reconfig-test/reconfig-test/reconfig-test.c``` con el que se encuentra en el directorio del repositorio ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig-test.c```.
 
 12. Agregue en el directorio ```project-spec/meta-user/recipes-apps/sum-test/reconfig-test/``` el archivo reconfig.h que se encuentra en el repositorio bajo la ruta ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig.h```
 
-13. Sustituya al archivo ```project-spec/meta-user/recipes-apps/sum-test/sum-test.bb``` con el siguiente contenido: 
+13. Sustituya al archivo ```project-spec/meta-user/recipes-apps/reconfig-test/reconfig-test.bb``` con el siguiente contenido: 
 
 ```
 #
