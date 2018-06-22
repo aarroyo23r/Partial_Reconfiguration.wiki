@@ -435,7 +435,7 @@ petalinux-create -t project -n partial_reconfiguration --template zynq
 
 2. Agregue el Hardware creado en la sección anterior usando el comando:
 ``` bash
-petalinux-config --get-hw-description=<ruta proyecto vivado>.sdk/
+petalinux-config --get-hw-description=/Vivado_Folder/partial_reconfiguration/SDK/partial_reconfiguration.sdk/
 ```
 
 3. Construya el device-tree de plantilla
@@ -516,20 +516,25 @@ project-spec/meta-user/recipes-dt/device-tree/files/system-top.dts
 	};
 };
 ```
-6. Ingrese el comando ```petalinux-config``` y configure la opción kernel bootargs de manera idéntica al [tutorial](https://github.com/cadriansalazarg/Multi-FPGANeural/wiki/Configurando-el-driver-de-un-hardware-IPCore) pasado. El contenido debe ser:
+
+
+6. Copiar el Bitstream completo que se encuentra en ```Vivado_Folder/partial_reconfiguration/Bitstreams/Config_Sum.bit``` con el nombre de download.bit en la carpeta ```<Petalinux_Proyect>/images/linux/```
+
+
+7. Ingrese el comando ```petalinux-config``` y configure la opción kernel bootargs de manera idéntica al [tutorial](https://github.com/cadriansalazarg/Multi-FPGANeural/wiki/Configurando-el-driver-de-un-hardware-IPCore) pasado. El contenido debe ser:
 ```
 console=ttyPS0,115200 earlyprintk uio_pdrv_genirq.of_id=generic-uio
 ```
-7. Cree el módulo driver con el comando  ```petalinux-create -t modules -n sum --enable```
-8. Remplace el archivo sum.c que se encuentra en el directorio ```project-spec/meta-user/recipes-modules/sum/sum/sum.c``` con el código que se encuentra en el directorio del repositorio ```Multi-FPGANeural/tutorial_codes/dma_tutorial_2/lnx_code/sum.c```.
+8. Cree el módulo driver con el comando  ```petalinux-create -t modules -n reconfig --enable```
+9. Remplace el archivo reconfig.c que se encuentra en el directorio ```project-spec/meta-user/recipes-modules/sum/sum/reconfig.c``` con el código que se encuentra en el directorio del repositorio ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig.c```.
 
-9. Cree el programa de aplicación con el comando ```petalinux-create -t apps -n sum-test --enable```
+10. Cree el programa de aplicación con el comando ```petalinux-create -t apps -n reconfig-test --enable```
 
-10. Remplace el archivo sum-test.c que se encuentra en el directorio ```project-spec/meta-user/recipes-apps/sum-test/sum-test/sum-test.c``` con el que se encuentra en el directorio del repositorio ```Multi-FPGANeural/tutorial_codes/dma_tutorial_2/lnx_code/sum-test.c```.
+11. Remplace el archivo reconfig-test.c que se encuentra en el directorio ```project-spec/meta-user/recipes-apps/sum-test/sum-test/reconfig-test.c``` con el que se encuentra en el directorio del repositorio ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig-test.c```.
 
-11. Agregue en el directorio ```project-spec/meta-user/recipes-apps/sum-test/sum-test/``` el archivo sum.h que se encuentra en el repositorio bajo la ruta ```Multi-FPGANeural/tutorial_codes/dma_tutorial_2/lnx_code/sum.h```
+12. Agregue en el directorio ```project-spec/meta-user/recipes-apps/sum-test/reconfig-test/``` el archivo reconfig.h que se encuentra en el repositorio bajo la ruta ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig.h```
 
-12. Sustituya al archivo ```project-spec/meta-user/recipes-apps/sum-test/sum-test.bb``` con el siguiente contenido: 
+13. Sustituya al archivo ```project-spec/meta-user/recipes-apps/sum-test/sum-test.bb``` con el siguiente contenido: 
 
 ```
 #
@@ -541,9 +546,9 @@ SECTION = "PETALINUX/apps"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
-SRC_URI = "file://sum-test.c \
+SRC_URI = "file://reconfig-test.c \
            file://Makefile \
-           file://sum.h \
+           file://reconfig.h \
                   "
 
 S = "${WORKDIR}"
@@ -560,19 +565,16 @@ do_install() {
 
 ```
 
-13. Genere la imagen del proyecto con ```petalinux-build```
+14. Genere la imagen del proyecto con ```petalinux-build```
 
-14. Siga los pasos usuales para bootear su ZedBoard de la misma forma como se muestra en el [tutorial](https://github.com/cadriansalazarg/Multi-FPGANeural/wiki/Pasos-para-construir-una-imagen-de-tama%C3%B1o-m%C3%ADnimo) pasado.
+15. Siga los pasos usuales para bootear su ZedBoard de la misma forma como se muestra en el [tutorial](https://github.com/cadriansalazarg/Multi-FPGANeural/wiki/Pasos-para-construir-una-imagen-de-tama%C3%B1o-m%C3%ADnimo) pasado.
 
-## Notas
-
-* Antes de ejecutar el paso 6 del tutorial anterior ir a la carpeta del proyecto de Vivado y copiar el Bitstream completo con el que se desea hacer el Boot con el nombre de download.bit en la carpeta <Petalinux_Proyect>/images/linux/
 
 
 ### Evaluación
-1. Ingrese el comando ``` modprobe sum ``` y  luego ```modprobe uio_pdrv_genirq```
+1. Ingrese el comando ``` modprobe reconfig ``` y  luego ```modprobe uio_pdrv_genirq```
 2. Verifique la existencia de los archivos ``` /dev/uio0 ``` y ```/dev/axidmachar```
-3. De ser positivo ejecute el programa ```sum-test```.
+3. Ejecute el programa ```reconfig-test run```.
 4. Si el programa finaliza y no muestra ningún error, su ejecución fue exitosa y el resultado debe ser similar al de la imagen inferior:
 
 ![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/resultadoHWcontimer.png)
