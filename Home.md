@@ -586,7 +586,9 @@ do_install() {
 
 6. El resultado debe ser similar al de la imagen inferior:
 
-![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/test_sub.png)
+![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/test_sub1.png)
+
+![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/test_sub2.png)
 
 7. Ejecute  ```reconfig-test sum``` para reconfigurar el modulo HLS de nuevo a un sumador y  ```reconfig-test run``` para probarlo .
 
