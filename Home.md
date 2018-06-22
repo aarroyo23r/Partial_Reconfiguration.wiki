@@ -162,8 +162,12 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
 ```bash
 Multi-FPGANeural/tutorial_codes/partial_reconfiguration/vivado/vivado_partial_reconfiguration
 ```
+2. Copiar los ip que se generaron en la primer sección en la carpeta
+vivado_partial_reconfiguration/srcs/ip/ con los nombres ¨Sum¨ y ¨Sub¨ para cada caso 
 
-2. Copiar los archivos generados en la sección anterior a las siguientes rutas de la carpeta que copió
+3.Verificar que todos los archivos .v nombrados en los archivos ¨Sub.prj¨ y ¨Sum.prj¨ ubicados en la ruta : vivado_partial_reconfiguration/srcs/prj existan.  
+
+4. Copiar los archivos generados en la sección anterior a las siguientes rutas 
 
 
 
@@ -194,6 +198,20 @@ Despues de copiar estos archivos la carpeta  vivado_partial_reconfiguration debe
 ```bash
 Multi-FPGANeural/tutorial_codes/partial_reconfiguration/vivado/ready_to_test
 ```
+
+5. Copiar el script de vivado que se encuentra en el servidor en la ruta: 
+```bash
+Documents/Vivado_Folder/scriptVivado.sh 
+```
+en la carpeta de nuestro proyecto  (vivado_partial_reconfiguration/scriptVivado.sh)
+
+6.Abrir el script que se copió a la carpeta del proyecto y sustituir la última línea (vivado &) por :
+```bash
+vivado -mode batch -source ./scripts/design.tcl -notrace & 
+```
+7. Ejecutar el script modificado 
+
+
 
 <details><summary>Mostrar Explicación del archivo design.tcl</summary>
 <p>
