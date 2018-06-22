@@ -217,7 +217,7 @@ vivado -mode batch -source ./scripts/design.tcl -notrace &
 
 
 
-<details><summary>Mostrar Explicación del archivo design.tcl</summary>
+<details><summary>**Mostrar Explicación del archivo design.tcl**</summary>
 <p>
 
 Se explicará el archivo design.tcl  por fragmentos.
