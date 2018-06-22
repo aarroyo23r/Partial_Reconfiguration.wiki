@@ -569,17 +569,38 @@ do_install() {
 
 15. Siga los pasos usuales para bootear su ZedBoard de la misma forma como se muestra en el [tutorial](https://github.com/cadriansalazarg/Multi-FPGANeural/wiki/Pasos-para-construir-una-imagen-de-tama%C3%B1o-m%C3%ADnimo) pasado.
 
+16. Cree una carpeta con el nombre Reconfigurations/ dentro de la memoria SD
+
+17. Copie los archivos ```Config_Sum_pblock_HLS_accel_0_partial.bit``` y ```Config_Sub_pblock_HLS_accel_0_partial.bit```  de la carpeta ```Vivado_Folder/partial_reconfiguration/Bitstreams/``` con los nombres ```Sum.bit``` y ```Sub.bit``` respectivamente a la carpeta Reconfigurations/ que se acaba de crear
 
 
 ### Evaluación
 1. Ingrese el comando ``` modprobe reconfig ``` y  luego ```modprobe uio_pdrv_genirq```
 2. Verifique la existencia de los archivos ``` /dev/uio0 ``` y ```/dev/axidmachar```
-3. Ejecute el programa ```reconfig-test run```.
+3. Ejecute el programa ```reconfig-test run``` para correr la configuración inicial (sumador).
 4. Si el programa finaliza y no muestra ningún error, su ejecución fue exitosa y el resultado debe ser similar al de la imagen inferior:
 
-![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/resultadoHWcontimer.png)
+![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/test_run.png)
+
+5. Ejecute  ```reconfig-test sub``` para reconfigurar el modulo HLS a un restador y  ```reconfig-test run``` para probarlo .
+
+6. El resultado debe ser similar al de la imagen inferior:
+
+![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/test_sub.png)
+
+7. Ejecute  ```reconfig-test sum``` para reconfigurar el modulo HLS de nuevo a un sumador y  ```reconfig-test run``` para probarlo .
+
+8. El resultado debe ser similar al de la imagen inferior:
+
+![Resultado final correcto]( https://github.com/cadriansalazarg/Multi-FPGANeural/raw/master/wikiimages/test_sum.png)
+
 
 ### Nota
 * El tiempo mostrado por el AXI-Timer incluye el tiempo de los prints.
+
+* Las reconfiguraciónes tambien se pueden realizar utilizando los comandos :
+```echo 1 > /sys/devices/soc0/amba/f8007000.devcfg/is_partial_bitstream```
+```cat /run/media/mmcblk0p1/Reconfigurations/(Sum o Sub).bin > /dev/xdevcfg  ```
+
 
 
