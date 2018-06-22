@@ -209,7 +209,7 @@ en la carpeta de nuestro proyecto  (vivado_partial_reconfiguration/scriptVivado.
 ```bash
 vivado -mode batch -source ./scripts/design.tcl -notrace & 
 ```
-7. Ejecutar el script modificado 
+7. Ejecutar el script modificado y verificar que las configuraciones se realizaron de forma correcta
 
 ![Block design](https://github.com/aarroyo23r/Partial_Reconfiguration/blob/master/images/Part3.png)
 
