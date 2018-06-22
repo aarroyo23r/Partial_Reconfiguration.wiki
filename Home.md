@@ -435,7 +435,7 @@ petalinux-create -t project -n partial_reconfiguration --template zynq
 
 2. Agregue el Hardware creado en la sección anterior usando el comando:
 ``` bash
-petalinux-config --get-hw-description=/Vivado_Folder/partial_reconfiguration/SDK/partial_reconfiguration.sdk/
+petalinux-config --get-hw-description=../../Vivado_Folder/partial_reconfiguration/SDK/partial_reconfiguration.sdk/
 ```
 
 3. Construya el device-tree de plantilla
