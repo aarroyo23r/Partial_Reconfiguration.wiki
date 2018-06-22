@@ -602,7 +602,7 @@ do_install() {
 ### Nota
 * El tiempo mostrado por el AXI-Timer incluye el tiempo de los prints.
 
-* Las reconfiguraciónes tambien se pueden realizar utilizando los comandos.
+* Las reconfiguraciónes tambien se pueden realizar utilizando los comandos:
 ```echo 1 > /sys/devices/soc0/amba/f8007000.devcfg/is_partial_bitstream```.
  
 ```cat /run/media/mmcblk0p1/Reconfigurations/(Sum o Sub).bit > /dev/xdevcfg  ```.
