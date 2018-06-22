@@ -163,9 +163,9 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
 Multi-FPGANeural/tutorial_codes/partial_reconfiguration/vivado/vivado_partial_reconfiguration
 ```
 2. Copiar los ip que se generaron en la primer sección en la carpeta
-vivado_partial_reconfiguration/srcs/ip/ con los nombres ¨Sum¨ y ¨Sub¨ para cada caso 
+```vivado_partial_reconfiguration/srcs/ip/``` con los nombres ```Sum``` y ```Sub``` para cada caso 
 
-3.Verificar que todos los archivos .v nombrados en los archivos ¨Sub.prj¨ y ¨Sum.prj¨ ubicados en la ruta : vivado_partial_reconfiguration/srcs/prj existan.  
+3.Verificar que todos los archivos .v nombrados en los archivos ```Sub.prj``` y ```Sum.prj``` ubicados en la ruta : ```vivado_partial_reconfiguration/srcs/prj``` existan.  
 
 4. Copiar los archivos generados en la sección anterior a las siguientes rutas 
 
