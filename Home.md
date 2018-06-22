@@ -156,20 +156,14 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
 ### Tercera Parte: Definición de las reconfiguraciones, enlazamiento de las lógicas (dinámica y estática)  y creación de los bitstreams parciales y total.
 
 
-<details><summary>CLICK ME</summary>
-<p>
 
-#### yes, even hidden code blocks!
-
-```python
-print("hello world!")
-```
-
-</p>
-</details>
 
 5. Se deberá haber creado el block design del proyecto
 
+
+
+<details><summary>Mostrar Explicación del archivo design.tcl</summary>
+<p>
 
 Se explicará el archivo design.tcl por fragmentos, el cuál nos ayudará a completar esta sección
 
@@ -368,6 +362,9 @@ source $tclDir/run.tcl
 
 exit
 ```
+</p>
+</details>
+
 
 ### Cuarta Parte: Driver.
 
