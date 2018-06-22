@@ -158,18 +158,51 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
 
 
 
-5. Se deberá haber creado el block design del proyecto
+1. Copiar la carpeta del repositorio ubicada en la ruta 
+```bash
+Multi-FPGANeural/tutorial_codes/partial_reconfiguration/vivado/vivado_partial_reconfiguration
+```
+
+2. Copiar los archivos generados en la sección anterior a las siguientes rutas de la carpeta que copió
 
 
+
+<table>
+    <tr>
+        <td>Archivo</td>
+        <td>Ubicación</td>
+    </tr>
+    <tr>
+        <td>Checkpoint de la lógica estática</td>
+        <td>vivado_partial_reconfiguration/srcs/dcp/system_wrapper.dcp</td>
+    </tr>
+    <tr>
+        <td>Archivo .V generado por el HDL wrapper  para el módulo HLS_accel_0_0</td>
+        <td>vivado_partial_reconfiguration/srcs/hdl/system_HLS_accel_0_1.v</td>
+    </tr>
+    <tr>
+        <td>Constraints de la Partición reconfigurable</td>
+        <td>
+	vivado_partial_reconfiguration/constrs/system_i_pblock.xdc</td>
+    </tr>
+</table>
+
+
+## Nota
+
+Despues de copiar estos archivos la carpeta  vivado_partial_reconfiguration debe quedar igual a la ubicada en la ruta del repositorio
+```bash
+Multi-FPGANeural/tutorial_codes/partial_reconfiguration/vivado/ready_to_test
+```
 
 <details><summary>Mostrar Explicación del archivo design.tcl</summary>
 <p>
 
-Se explicará el archivo design.tcl por fragmentos, el cuál nos ayudará a completar esta sección
+Se explicará el archivo design.tcl  por fragmentos.
 
 
 
-Este fragmento de código genera las secuencias de comandos tcl de Vivado Partial Reconfiguration y hace que las rutinas correspondientes estén disponibles.
+El siguiente fragmento de código genera las secuencias de comandos tcl de Vivado Partial Reconfiguration y hace que las rutinas correspondientes estén disponibles.
 
 ```tcl
 ###############################################################
