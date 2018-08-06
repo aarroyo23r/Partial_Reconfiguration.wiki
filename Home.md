@@ -417,11 +417,8 @@ exit
 </details>
 
 
-### Cuarta Parte: Driver.
+### Cuarta Parte: Driver y Petalinux.
 
-
-
-### Quinta Parte: Petalinux.
 
 1. Cree un nuevo proyecto en Petalinux. 
 ```tcl
