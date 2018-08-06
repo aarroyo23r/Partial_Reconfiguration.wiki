@@ -1,5 +1,5 @@
 ### Introducción.
-El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguración parcial de un módulo HLS utilizando Petalinux e interconexión AXI Stream. El módulo HLS inicialmente se configurará como un sumador simple de dos arreglos de entrada y se podrá reconfigurar mientras la FPGA se mantiene encendida en un restador o un sumador. 
+El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguración parcial de un módulo HLS utilizando Petalinux e interconexión AXI Stream. El módulo HLS inicialmente se configurará como un sumador simple de dos arreglos de entrada (A + B ) y se podrá reconfigurar mientras la FPGA se mantiene encendida en la operación A + 3B  o en el sumador inicial. 
 
 
 ### Consideraciones.
@@ -9,7 +9,7 @@ El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguraci
 * Se debe crear un bitstream para realizar una configuración total de la FPGA (Boot) y otros parciales para las reconfiguraciones del módulo HLS 
 
 ### Resumen.
-Para facilitar su comprensión el tutorial se dividirá en 5 partes:
+Para facilitar su comprensión el tutorial se dividirá en 4 partes:
 
 1. **Creación de los IP que se utilizarán como reconfiguraciones para el módulo con Vivado HLS**
 
@@ -23,13 +23,9 @@ En esta sección se creará el proyecto de Vivado en el que se integrarán los I
 
 En esta sección se creara un archivo tcl que definirá e implementará  las reconfiguraciones totales y parciales, enlazará la lógica dinámica y estática  y creará los bitstreams necesarios
 
-4. **Driver**
+4. **Driver y Petalinux**
 
-Se explicará como identificar los bitstreams parciales alojados en la tarjeta SD y guardarlos en memoria para agilizar el acceso a ellos, así como el uso del driver **xdevcfg** para cargarlos en la lógica programable a través de interfase PCAP
-
-5. **Petalinux**
-
-Se explicará como adaptar el diseño a un proyecto de petalinux
+Se explicará como identificar los bitstreams parciales alojados en la tarjeta SD y guardarlos en memoria para agilizar el acceso a ellos, así como el uso del driver **xdevcfg** para cargarlos en la lógica programable a través de interfase PCAP y como adaptar el diseño a un proyecto de petalinux
 
 
 ### Primera Parte: Creación de los IP que se utilizarán como reconfiguraciones (Vivado HLS).
