@@ -525,7 +525,7 @@ console=ttyPS0,115200 earlyprintk uio_pdrv_genirq.of_id=generic-uio
 
 11. Remplace el archivo reconfig-test.c que se encuentra en el directorio ```project-spec/meta-user/recipes-apps/reconfig-test/reconfig-test/reconfig-test.c``` con el que se encuentra en el directorio del repositorio ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig-test.c```.
 
-12. Agregue en el directorio ```project-spec/meta-user/recipes-apps/reconfig-test/reconfig-test/``` el archivo reconfig.h que se encuentra en el repositorio bajo la ruta ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig.h```
+12. Agregue en el directorio ```project-spec/meta-user/recipes-modules/reconfig-test/reconfig-test/``` el archivo reconfig.h que se encuentra en el repositorio bajo la ruta ```Multi-FPGANeural/tutorial_codes/partial_reconfiguration/lnx_code/reconfig.h```
 
 13. Sustituya al archivo ```project-spec/meta-user/recipes-apps/reconfig-test/reconfig-test.bb``` con el siguiente contenido: 
 
