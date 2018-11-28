@@ -1,5 +1,5 @@
 ### Introducción.
-El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguración parcial de un módulo HLS utilizando Petalinux e interconexión AXI Stream. El módulo HLS inicialmente se configurará como un sumador simple de dos arreglos de entrada (A + B ) y se podrá reconfigurar mientras la FPGA se mantiene encendida en la operación A + 3B  o en el sumador inicial. 
+El siguiente tutorial muestra los pasos a seguir para realizar una reconfiguración parcial de un módulo HLS utilizando Petalinux e interconexión AXI Stream utilizando Vivado 16.4. El módulo HLS inicialmente se configurará como un sumador simple de dos arreglos de entrada (A + B ) y se podrá reconfigurar mientras la FPGA se mantiene encendida en la operación A + 3B  o en el sumador inicial. 
 
 
 ### Consideraciones.
