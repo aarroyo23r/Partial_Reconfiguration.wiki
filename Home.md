@@ -156,12 +156,12 @@ set_property HD.RECONFIGURABLE true [get_cells system_i/HLS_accel_0]
 
 1. Copiar la carpeta del repositorio ubicada en la ruta 
 ```bash
-Multi-FPGANeural/tutorial_codes/partial_reconfiguration/vivado/vivado_partial_reconfiguration
+Multi-FPGANeural/tutorial_codes/partial_reconfiguration/vivado/partial_reconfiguration
 ```
 2. Copiar los ip que se generaron en la primer sección en la carpeta
-```vivado_partial_reconfiguration/srcs/ip/``` con los nombres ```Sum``` y ```Sub``` para cada caso 
+```partial_reconfiguration/srcs/ip/``` con los nombres ```Sum``` y ```Sub``` para cada caso 
 
-3.Verificar que todos los archivos .v nombrados en los archivos ```Sub.prj``` y ```Sum.prj``` ubicados en la ruta : ```vivado_partial_reconfiguration/srcs/prj``` existan.  
+3.Verificar que todos los archivos .v nombrados en los archivos ```Sub.prj``` y ```Sum.prj``` ubicados en la ruta : ```partial_reconfiguration/srcs/prj``` existan.  
 
 4. Copiar los archivos generados en la sección anterior a las siguientes rutas 
 
@@ -174,16 +174,16 @@ Multi-FPGANeural/tutorial_codes/partial_reconfiguration/vivado/vivado_partial_re
     </tr>
     <tr>
         <td>Checkpoint de la lógica estática</td>
-        <td>vivado_partial_reconfiguration/srcs/dcp/system_wrapper.dcp</td>
+        <td>partial_reconfiguration/srcs/dcp/system_wrapper.dcp</td>
     </tr>
     <tr>
         <td>Archivo .V generado por el HDL wrapper  para el módulo HLS_accel_0_0</td>
-        <td>vivado_partial_reconfiguration/srcs/hdl/system_HLS_accel_0_1.v</td>
+        <td>partial_reconfiguration/srcs/hdl/system_HLS_accel_0_1.v</td>
     </tr>
     <tr>
         <td>Constraints de la Partición reconfigurable</td>
         <td>
-	vivado_partial_reconfiguration/constrs/system_i_pblock.xdc</td>
+	partial_reconfiguration/constrs/system_i_pblock.xdc</td>
     </tr>
 </table>
 
@@ -199,7 +199,7 @@ Multi-FPGANeural/tutorial_codes/partial_reconfiguration/vivado/ready_to_test
 ```bash
 Documents/Vivado_Folder/scriptVivado.sh 
 ```
-en la carpeta de nuestro proyecto  (vivado_partial_reconfiguration/scriptVivado.sh)
+en la carpeta de nuestro proyecto  (partial_reconfiguration/scriptVivado.sh)
 
 6.Abrir el script que se copió a la carpeta del proyecto y sustituir la última línea (vivado &) por :
 ```bash
